@@ -33,3 +33,7 @@ Spatial decision support system.
 - VS Code
 - Git and GitHub
 - Docker
+
+## Current Development Focus
+
+Learning Git and GitHub workflow.
