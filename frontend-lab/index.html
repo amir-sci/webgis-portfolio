@@ -1,13 +1,290 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend-lab</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A JavaScript-based WebGIS bicycle station management application."
+    >
+
+    <title>WebGIS Station Manager</title>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header class="page-header">
+
+            <p class="eyebrow">
+                WEBGIS PORTFOLIO / SESSION 07
+            </p>
+
+            <h1>Station Manager</h1>
+
+            <p>
+                Manage urban bicycle stations and geographic information.
+            </p>
+
+        </header>
+
+
+        <!-- Add Station Form -->
+        <section class="panel">
+
+            <h2>Add a Station</h2>
+
+            <form id="station-form">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label for="station-name">
+                            Station Name
+                        </label>
+
+                        <input
+                            id="station-name"
+                            name="name"
+                            type="text"
+                            minlength="2"
+                            maxlength="80"
+                            placeholder="Enter station name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="longitude">
+                            Longitude
+                        </label>
+
+                        <input
+                            id="longitude"
+                            name="longitude"
+                            type="number"
+                            min="-180"
+                            max="180"
+                            step="any"
+                            placeholder="46.3687"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="latitude">
+                            Latitude
+                        </label>
+
+                        <input
+                            id="latitude"
+                            name="latitude"
+                            type="number"
+                            min="-90"
+                            max="90"
+                            step="any"
+                            placeholder="38.0105"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="bikes">
+                            Available Bicycles
+                        </label>
+
+                        <input
+                            id="bikes"
+                            name="bikes"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <label class="checkbox-field">
+
+                    <input
+                        type="checkbox"
+                        name="isActive"
+                        checked
+                    >
+
+                    Active Station
+
+                </label>
+
+
+                <button type="submit">
+                    Add Station
+                </button>
+
+                <p
+                    id="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Search and Filter -->
+        <section class="toolbar">
+
+            <div class="field">
+
+                <label for="search-input">
+                    Search Stations
+                </label>
+
+                <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Search by station name..."
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="status-filter">
+                    Station Status
+                </label>
+
+                <select id="status-filter">
+
+                    <option value="all">
+                        All Stations
+                    </option>
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Station Table -->
+        <section class="panel">
+
+            <h2>Station Records</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <caption class="sr-only">
+                        Bicycle station records
+                    </caption>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Station</th>
+
+                            <th>Coordinates (Lat, Lon)</th>
+
+                            <th>Bicycles</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="station-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p id="empty-state" hidden>
+                No matching stations found.
+            </p>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats" aria-live="polite">
+
+            <article class="stat-card">
+
+                <span>Total Stations</span>
+
+                <strong id="station-count">0</strong>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <span>Active Stations</span>
+
+                <strong id="active-count">0</strong>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <span>Total Bicycles</span>
+
+                <strong id="bicycle-total">0</strong>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <script
+        type="module"
+        src="/src/main.js"
+    ></script>
+
+</body>
+
 </html>
